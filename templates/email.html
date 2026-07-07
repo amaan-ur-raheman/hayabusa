@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Welcome to Hayabusa</title>
+    <style>
+        body {
+            background-color: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            -ms-text-size-adjust: 100%;
+            -webkit-text-size-adjust: 100%;
+        }
+        table {
+            border-collapse: separate;
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+            width: 100%;
+        }
+        td {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-size: 16px;
+            vertical-align: top;
+        }
+        .container {
+            display: block;
+            margin: 0 auto !important;
+            max-width: 580px;
+            padding: 40px 20px;
+            width: 580px;
+        }
+        .content {
+            box-sizing: border-box;
+            display: block;
+            margin: 0 auto;
+            max-width: 580px;
+        }
+        .main {
+            background: #ffffff;
+            border-radius: 12px;
+            width: 100%;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            padding: 40px;
+            text-align: center;
+        }
+        .header h2 {
+            color: #ffffff;
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+        .wrapper {
+            box-sizing: border-box;
+            padding: 40px;
+        }
+        .footer {
+            clear: both;
+            margin-top: 24px;
+            text-align: center;
+            width: 100%;
+        }
+        .footer td, .footer p, .footer span, .footer a {
+            color: #64748b;
+            font-size: 12px;
+            text-align: center;
+        }
+        h1 {
+            color: #0f172a;
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin: 0 0 20px 0;
+        }
+        p {
+            color: #334155;
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 0 0 24px 0;
+        }
+        .btn {
+            box-sizing: border-box;
+            width: 100%;
+            margin-bottom: 24px;
+        }
+        .btn table {
+            width: auto;
+        }
+        .btn table td {
+            background-color: #ffffff;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .btn a {
+            background-color: #ffffff;
+            border: solid 1px #4f46e5;
+            border-radius: 8px;
+            box-sizing: border-box;
+            color: #4f46e5;
+            cursor: pointer;
+            display: inline-block;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+            padding: 12px 30px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .btn-primary table td {
+            background-color: #4f46e5;
+        }
+        .btn-primary a {
+            background-color: #4f46e5;
+            border-color: #4f46e5;
+            color: #ffffff;
+        }
+        .divider {
+            border: 0;
+            border-bottom: 1px solid #e2e8f0;
+            margin: 32px 0;
+        }
+        .preheader {
+            color: transparent;
+            display: none;
+            height: 0;
+            max-height: 0;
+            max-width: 0;
+            opacity: 0;
+            overflow: hidden;
+            mso-hide: all;
+            width: 0;
+        }
+    </style>
+</head>
+<body>
+<span class="preheader">Welcome to Hayabusa! We're glad you're here.</span>
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" class="body">
+    <tr>
+        <td>&nbsp;</td>
+        <td class="container">
+            <div class="content">
+                <!-- START MAIN CARD -->
+                <table role="presentation" class="main">
+                    <!-- HEADER -->
+                    <tr>
+                        <td class="header">
+                            <h2>HAYABUSA</h2>
+                        </td>
+                    </tr>
+                    <!-- MAIN CONTENT AREA -->
+                    <tr>
+                        <td class="wrapper">
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td>
+                                        <h1>Hi {{.Name}},</h1>
+                                        <p>Welcome to <strong>Hayabusa</strong>! We are thrilled to have you join our high-speed communication network.</p>
+                                        <p>Hayabusa is built from the ground up for blazing-fast concurrent email dispatch and delivery pipelines. Your account (linked to <code>{{.Email}}</code>) has been successfully initialized.</p>
+                                        
+                                        <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="btn btn-primary">
+                                            <tbody>
+                                            <tr>
+                                                <td align="left">
+                                                    <table role="presentation" border="0" cellpadding="0" cellspacing="0">
+                                                        <tbody>
+                                                        <tr>
+                                                            <td> <a href="https://github.com/amaan-ur-rahemen/hayabusa" target="_blank">Explore Dashboard</a> </td>
+                                                        </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        
+                                        <p>If you have any feedback or run into any speed bumps, our team is always ready to assist. Simply reply to this email!</p>
+                                        <div class="divider"></div>
+                                        <p style="margin-bottom: 0;">Cheers,<br/><strong>The Hayabusa Team</strong></p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+                <!-- FOOTER -->
+                <div class="footer">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0">
+                        <tr>
+                            <td class="content-block">
+                                <span>Hayabusa Inc, 123 Speedy Lane, Tokyo, Japan</span>
+                                <br> Don't want these emails? <a href="https://example.com/unsubscribe">Unsubscribe</a>.
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </td>
+        <td>&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>
