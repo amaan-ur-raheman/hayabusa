@@ -55,7 +55,7 @@ func TestValidateAndFormatEmail(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			cleanEmail, formatted, err := validateAndFormatEmail(tc.email, tc.body)
+			cleanEmail, formatted, err := validateAndFormatEmail(tc.email, "Welcome to Hayabusa!", tc.body)
 			if tc.expectError {
 				if err == nil {
 					t.Errorf("expected error but got none")

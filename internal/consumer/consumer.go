@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/mail"
 	"net/smtp"
+	"strings"
 	"sync"
 	"time"
 	"unicode"
@@ -13,7 +14,7 @@ import (
 	"github.com/amaan-ur-rahemen/hayabusa/internal/types"
 )
 
-func validateAndFormatEmail(email string, body string) (string, string, error) {
+func validateAndFormatEmail(email, subject, body string) (string, string, error) {
 	for _, r := range email {
 		if unicode.IsControl(r) {
 			return "", "", fmt.Errorf("email contains control characters")
@@ -25,19 +26,32 @@ func validateAndFormatEmail(email string, body string) (string, string, error) {
 		return "", "", fmt.Errorf("invalid email address: %w", err)
 	}
 
+	// Strip CR/LF from the subject to prevent header injection.
+	subject = strings.ReplaceAll(subject, "\r", "")
+	subject = strings.ReplaceAll(subject, "\n", "")
+
 	formattedMessage := fmt.Sprintf(
-		"From: noctura@gmail.com\r\nTo: %s\r\nSubject: Welcome to Hayabusa!\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=utf-8\r\n\r\n%s",
-		addr.Address, body,
+		"From: noctura@gmail.com\r\nTo: %s\r\nSubject: %s\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=utf-8\r\n\r\n%s",
+		addr.Address, subject, body,
 	)
 
 	return addr.Address, formattedMessage, nil
 }
 
-func EmailWorker(id int, ch <-chan types.Recipient, wg *sync.WaitGroup) {
-	defer wg.Done()
-
+// SendEmail validates, formats, and transmits a single email. Shared by the
+// worker pool and the campaign runner.
+func SendEmail(recipient types.Recipient, subject, body string) error {
+	cleanEmail, formattedMessage, err := validateAndFormatEmail(recipient.Email, subject, body)
+	if err != nil {
+		return err
+	}
 	smtpHost := "localhost"
 	smtpPort := "1025"
+	return smtp.SendMail(smtpHost+":"+smtpPort, nil, "noctura@gmail.com", []string{cleanEmail}, []byte(formattedMessage))
+}
+
+func EmailWorker(id int, ch <-chan types.Recipient, wg *sync.WaitGroup) {
+	defer wg.Done()
 
 	for recipient := range ch {
 		emailBody, err := emailtemplate.ExecuteTemplate(recipient)
@@ -46,20 +60,13 @@ func EmailWorker(id int, ch <-chan types.Recipient, wg *sync.WaitGroup) {
 			continue
 		}
 
-		cleanEmail, formattedMessage, err := validateAndFormatEmail(recipient.Email, emailBody)
-		if err != nil {
-			log.Printf("Worker %d: email validation failed for %s: %v", id, recipient.Email, err)
-			continue
-		}
-
-		err = smtp.SendMail(smtpHost+":"+smtpPort, nil, "noctura@gmail.com", []string{cleanEmail}, []byte(formattedMessage))
-		if err != nil {
-			log.Printf("Worker %d: failed to send email to %s: %v", id, cleanEmail, err)
+		if err := SendEmail(recipient, "Welcome to Hayabusa!", emailBody); err != nil {
+			log.Printf("Worker %d: failed to send email to %s: %v", id, recipient.Email, err)
 			continue
 		}
 
 		time.Sleep(50 * time.Millisecond)
 
-		fmt.Printf("Worker %d sent email to %s\n", id, cleanEmail)
+		fmt.Printf("Worker %d sent email to %s\n", id, recipient.Email)
 	}
 }
